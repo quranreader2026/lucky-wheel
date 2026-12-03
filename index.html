@@ -2,369 +2,421 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lucky Wheel 2.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Wheel Premium</title>
 <style>
-:root{--bg:#100b29;--card:#ffffff13;--txt:white;--accent:#ffcf35}
+:root{--bg:#09051d;--panel:#170b35;--purple:#8b19ff;--gold:#ffd52a;--text:#fff;--muted:#c9b9ee;--line:#7132c7}
 *{box-sizing:border-box}
-body{
- margin:0;padding:16px;background:var(--bg);color:var(--txt);
- font-family:Arial,sans-serif;text-align:center;transition:.3s
+body{margin:0;background:radial-gradient(circle at 50% -10%,#401078 0,#16072e 38%,var(--bg) 78%);color:var(--text);font-family:system-ui,sans-serif;min-height:100vh;padding:18px 14px 95px}
+.wrap{max-width:1100px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.brand{font-weight:900;font-size:clamp(25px,5vw,42px);color:#ffdb48;text-shadow:0 3px 0 #a34c00,0 0 22px #ff9e00}
+.tag{color:#d9c6ff;margin-top:-5px}
+.tools{display:flex;gap:8px}
+.smallbtn,.btn{border:1px solid #8d39ed;background:linear-gradient(135deg,#391078,#19083c);color:white;border-radius:30px;padding:10px 15px;font-weight:700;cursor:pointer}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center}
+.panel{background:linear-gradient(145deg,#24104cdd,#100724ee);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 12px 35px #0008,inset 0 0 22px #8a29ff18}
+.wheelbox{position:relative;max-width:540px;margin:auto}
+.wheelbox:after{content:"";position:absolute;inset:5%;border-radius:50%;box-shadow:0 0 30px #ffcf32aa;pointer-events:none}
+.pointer{position:absolute;z-index:3;top:-4px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:43px solid #ff315b;filter:drop-shadow(0 3px 3px #000)}
+canvas{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 20px #0009)}
+.spinrow{text-align:center;margin-top:16px}
+.spin{font-size:23px;padding:14px 50px;border:0;border-radius:50px;background:linear-gradient(135deg,#fff06b,#ff9d00);color:#542400;font-weight:1000;box-shadow:0 5px 0 #9c4d00,0 0 25px #ffbd22aa;cursor:pointer}
+.spin:disabled{opacity:.6}
+.right h2,.section h2{margin:0 0 12px;color:#ffe36b}
+.winner{min-height:185px;border:1px solid #e5aaff;border-radius:22px;text-align:center;padding:18px;background:radial-gradient(circle,#51218b,#180936 72%);box-shadow:0 0 25px #9b3cff55}
+.trophy{font-size:44px}
+.winnername{font-size:clamp(28px,5vw,42px);font-weight:900;color:#ffdf54;text-shadow:0 0 15px #ffad00}
+.muted{color:var(--muted)}
+.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn.primary{background:linear-gradient(135deg,#c000ff,#6514db)}
+.btn.green{background:linear-gradient(135deg,#00ce7b,#00894e);border-color:#00ef9a}
+.section{margin-top:18px}
+.inputrow{display:flex;gap:8px}
+.inputrow input{width:100%;background:#2b1750;border:1px solid #9c5be8;color:white;border-radius:14px;padding:13px;font-size:16px;outline:none}
+.inputrow input::placeholder{color:#c5a9e9}
+.name-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chip{background:#32145d;border:1px solid #8143c7;border-radius:30px;padding:7px 11px;color:#f5eaff;font-size:14px}
+.chip button{background:none;border:0;color:#ff8da8;margin-left:5px;cursor:pointer}
+.featuregrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}
+.feature{border:1px solid #7132c7;border-radius:17px;background:linear-gradient(140deg,#25104e,#130829);padding:14px 8px;text-align:center;cursor:pointer;color:#fff;font-weight:750}
+.feature span{display:block;font-size:25px;margin-bottom:5px}
+.bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#100625f2;border-top:1px solid #7132c7;display:flex;justify-content:center;gap:clamp(16px,8vw,90px);padding:10px 8px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+.bottom button{background:none;border:0;color:#cdb8f5;font-weight:700;cursor:pointer;font-size:13px}
+.bottom b{display:block;font-size:22px}
+.hidden{display:none}
+.historyitem{padding:9px;border-bottom:1px solid #ffffff18;color:#eee}
+.toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:#25104e;border:1px solid #b36cff;border-radius:30px;padding:10px 16px;display:none;z-index:10}
+@media(max-width:760px){
+body{padding:13px 10px 90px}
+.layout{grid-template-columns:1fr}
+.panel{padding:14px}
+.featuregrid{grid-template-columns:repeat(2,1fr)}
+.brand{font-size:29px}
+.tag{font-size:13px}
+.top{margin-bottom:12px}
+.wheelbox{max-width:440px}
 }
-body.light{--bg:#f0edff;--card:#fff;--txt:#241442}
-header{max-width:650px;margin:auto}
-h1{color:var(--accent);font-size:32px}
-p{opacity:.8}
-.card{
- max-width:570px;margin:16px auto;padding:18px;
- background:var(--card);border:1px solid #ffffff30;
- border-radius:22px;box-shadow:0 10px 30px #0003
-}
-button,select,input,textarea{
- border:0;border-radius:11px;padding:12px;margin:5px;
- font-size:15px
-}
-button{cursor:pointer;font-weight:bold}
-button:disabled{opacity:.5;cursor:default}
-.primary{background:#ffcf35;color:#241442}
-.purple{background:#7952e9;color:white}
-.red{background:#e64d68;color:white}
-.green{background:#21b979;color:white}
-input,textarea,select{
- background:var(--bg);color:var(--txt);
- border:1px solid #9998;width:100%;max-width:100%
-}
-textarea{height:110px;resize:vertical}
-#wheelBox{position:relative;width:min(84vw,370px);margin:25px auto}
-canvas#wheel{
- display:block;width:100%;height:auto;border-radius:50%;
- border:9px solid #ffcf35;box-shadow:0 0 25px #ffcf3580;
- transition:transform 5s cubic-bezier(.12,.75,.15,1)
-}
-#pointer{
- position:absolute;top:-13px;left:50%;
- transform:translateX(-50%);z-index:3;
- border-left:20px solid transparent;
- border-right:20px solid transparent;
- border-top:42px solid white;
- filter:drop-shadow(0 3px 4px #000)
-}
-#result{font-size:23px;font-weight:bold;color:var(--accent);min-height:35px;margin:18px}
-.row{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
-.row button{flex:1;min-width:110px}
-hr{border:0;border-top:1px solid #9996;margin:22px 0}
-.history{text-align:left;max-height:190px;overflow:auto}
-.history p{padding:8px;background:#8882;border-radius:8px}
-.small{font-size:12px}
-#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
 </style>
 </head>
 <body>
-<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+<div class="wrap">
 
-<header>
-<h1>🎡 LUCKY WHEEL 2.0</h1>
-<p>Add Names • Spin • Celebrate Winners</p>
-<div class="row">
-<button class="purple" onclick="toggleMode()">🌙 Theme Mode</button>
-<button class="purple" onclick="toggleSound()">🔊 Sound <span id="soundText">ON</span></button>
-</div>
+<header class="top">
+ <div>
+  <div class="brand">👑 Lucky Wheel</div>
+  <div class="tag">Spin • Win • Be Happy</div>
+ </div>
+ <div class="tools">
+  <button class="smallbtn" id="themeBtn">☀️ Theme</button>
+  <button class="smallbtn" id="soundBtn">🔊 Sound ON</button>
+ </div>
 </header>
 
-<main class="card">
-<div class="row">
-<select id="design" onchange="changeDesign()">
-<option value="0">Classic Design</option>
-<option value="1">Ocean Design</option>
-<option value="2">Sunset Design</option>
-<option value="3">Neon Design</option>
-</select>
-</div>
+<main class="layout">
+ <section class="panel">
+  <div class="wheelbox">
+   <div class="pointer"></div>
+   <canvas id="wheel" width="700" height="700"></canvas>
+  </div>
+  <div class="spinrow">
+   <button class="spin" id="spinBtn">GO / SPIN</button>
+  </div>
+ </section>
 
-<div id="wheelBox">
-<div id="pointer"></div>
-<canvas id="wheel" width="600" height="600"></canvas>
-</div>
+ <section class="panel right">
+  <h2>🏆 Lucky Winner</h2>
+  <div class="winner">
+   <div class="trophy">🏆</div>
+   <div class="muted">The lucky winner is</div>
+   <div class="winnername" id="winner">Ready?</div>
+   <div class="muted" id="winnerNote">চাকা ঘুরিয়ে বিজয়ী নির্বাচন করুন</div>
+  </div>
 
-<div id="result">🎯 Ready to Spin!</div>
+  <div class="actions">
+   <button class="btn primary" id="againBtn">↻ Spin Again</button>
+   <button class="btn green" id="removeBtn">✕ Remove Winner</button>
+  </div>
 
-<div class="row">
-<button class="primary" id="spinBtn" onclick="spin()">🎡 SPIN NOW</button>
-<button class="green" onclick="removeWinner()">Remove Winner</button>
-</div>
-
-<hr>
-
-<h3>➕ Add New Name</h3>
-<div class="row">
-<input id="newName" placeholder="নাম লিখুন..." style="flex:1;min-width:160px">
-<button class="primary" onclick="addName()">+ Add</button>
-</div>
-
-<h3>📝 Name List</h3>
-<textarea id="nameList" placeholder="প্রতি লাইনে একটি নাম লিখুন">Tanvir
-Habib
-Rahim
-Karim
-Hasan
-Nayeem</textarea>
-
-<div class="row">
-<button class="purple" onclick="updateWheel()">Update Wheel</button>
-<button class="red" onclick="clearNames()">Clear All</button>
-</div>
-
-<hr>
-<h3>💾 Save & Load Name Lists</h3>
-<input id="listName" placeholder="তালিকার নাম লিখুন">
-<div class="row">
-<button class="green" onclick="saveList()">Save List</button>
-<select id="savedLists" onchange="loadList()">
-<option value="">Saved Lists</option>
-</select>
-<button class="red" onclick="deleteList()">Delete List</button>
-</div>
-<p class="small">তালিকাগুলো এই ব্রাউজারের ডিভাইসে সংরক্ষিত থাকবে।</p>
-
-<hr>
-<h3>🏆 Winner History</h3>
-<div class="history" id="history">এখনো কোনো বিজয়ী নেই।</div>
-<div class="row">
-<button class="purple" onclick="downloadHistory()">⬇ Download History</button>
-<button class="red" onclick="clearHistory()">Clear History</button>
-</div>
-<p class="small">Lucky Wheel 2.0 • Made with ❤️</p>
+  <div class="section">
+   <h2>🎨 Choose Design</h2>
+   <div class="actions">
+    <button class="btn" data-palette="party">🌈 Party</button>
+    <button class="btn" data-palette="ocean">🌊 Ocean</button>
+    <button class="btn" data-palette="sunset">🌅 Sunset</button>
+    <button class="btn" data-palette="neon">💜 Neon</button>
+   </div>
+  </div>
+ </section>
 </main>
+
+<section class="panel section">
+ <h2>➕ Add Names</h2>
+ <div class="inputrow">
+  <input id="nameInput" placeholder="এখানে নাম লিখুন..." maxlength="24">
+  <button class="btn primary" id="addBtn">＋ Add</button>
+ </div>
+ <div class="name-list" id="nameList"></div>
+</section>
+
+<section class="featuregrid">
+ <button class="feature" id="historyBtn"><span>🏆</span>History</button>
+ <button class="feature" id="downloadBtn"><span>⬇️</span>Download</button>
+ <button class="feature" id="saveBtn"><span>💾</span>Save List</button>
+ <button class="feature" id="clearBtn"><span>🗑️</span>Clear All</button>
+</section>
+
+<section class="panel section hidden" id="historyPanel">
+ <h2>📜 Winner History</h2>
+ <div id="historyList" class="muted">এখনো কোনো বিজয়ী নেই</div>
+</section>
+
+<section class="panel section hidden" id="savedPanel">
+ <h2>💾 Saved Name Lists</h2>
+ <div id="savedList" class="muted">কোনো তালিকা সেভ করা হয়নি</div>
+</section>
+</div>
+
+<nav class="bottom">
+ <button data-tab="home"><b>⌂</b>Home</button>
+ <button data-tab="history"><b>☷</b>History</button>
+ <button data-tab="saved"><b>▣</b>Saved Lists</button>
+ <button data-tab="settings"><b>⚙</b>Settings</button>
+</nav>
 
 <script>
 const $=id=>document.getElementById(id);
-const canvas=$("wheel"),ctx=canvas.getContext("2d");
-const list=$("nameList"),box=$("wheelBox");
-let names=[],rotation=0,busy=false,sound=true;
-let winners=JSON.parse(localStorage.getItem("lw_winners")||"[]");
 
-const palettes=[
- ["#ff4757","#ffa502","#2ed573","#1e90ff","#a55eea","#ff6b81","#00cec9","#e056fd"],
- ["#0077b6","#00b4d8","#48cae4","#90e0ef","#4361ee","#4895ef"],
- ["#f94144","#f3722c","#f9c74f","#90be6d","#43aa8b","#577590"],
- ["#ff00cc","#3333ff","#00e5ff","#8aff00","#ffea00","#ff5c00"]
-];
+let names=['Tanvir','Rafi','Habib','Rahim','Karim','Hasan','Nayeem','Sakib'];
+let history=[];
+let saved=JSON.parse(localStorage.getItem('lw_saved')||'[]');
+let palette='party',angle=0,spinning=false,sound=true,lastWinner='';
 
-function getNames(){
- return list.value.split("\n").map(x=>x.trim()).filter(Boolean);
-}
-function drawWheel(){
- names=getNames();
- let n=names.length;
- ctx.clearRect(0,0,600,600);
- if(!n){
-  ctx.beginPath();ctx.arc(300,300,285,0,7);
-  ctx.fillStyle="#777";ctx.fill();
-  return;
- }
- const colors=palettes[+$("design").value];
- let arc=2*Math.PI/n;
- names.forEach((name,i)=>{
+const palettes={
+ party:['#8c19ff','#ff7a00','#00c96b','#087bff','#ff168c','#00b7a8','#ffb400','#6946ff'],
+ ocean:['#0066cc','#00b8d9','#00a88f','#2646b5','#20c5ff','#086b9b'],
+ sunset:['#ff4b36','#ff8a00','#f6c445','#e83e8c','#8e44ad','#ff6542'],
+ neon:['#f000ff','#00e5ff','#6aff00','#ffdf00','#ff3864','#6844ff']
+};
+
+const canvas=$('wheel');
+const ctx=canvas.getContext('2d');
+
+function draw(){
+ let n=Math.max(names.length,1);
+ let arc=Math.PI*2/n;
+ ctx.clearRect(0,0,700,700);
+ ctx.save();
+ ctx.translate(350,350);
+ ctx.rotate(angle);
+
+ for(let i=0;i<n;i++){
   let start=-Math.PI/2+i*arc;
-  ctx.beginPath();ctx.moveTo(300,300);
-  ctx.arc(300,300,285,start,start+arc);
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.arc(0,0,320,start,start+arc);
   ctx.closePath();
-  ctx.fillStyle=colors[i%colors.length];ctx.fill();
-  ctx.strokeStyle="white";ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle=palettes[palette][i%palettes[palette].length];
+  ctx.fill();
+  ctx.strokeStyle='#fff';
+  ctx.lineWidth=5;
+  ctx.stroke();
+
   ctx.save();
-  ctx.translate(300,300);
   ctx.rotate(start+arc/2);
-  ctx.fillStyle="white";
-  ctx.font="bold 23px Arial";
-  ctx.textAlign="right";
-  let text=name;
-  while(ctx.measureText(text).width>225&&text.length>5)
-   text=text.slice(0,-1);
-  if(text!==name)text+="…";
-  ctx.fillText(text,260,8);
+  ctx.textAlign='right';
+  ctx.fillStyle='#fff';
+  ctx.shadowColor='#000';
+  ctx.shadowBlur=5;
+  ctx.font='bold '+(n>12?22:28)+'px system-ui';
+  ctx.fillText((names[i]||'Add names').slice(0,18),285,9);
   ctx.restore();
- });
- ctx.beginPath();ctx.arc(300,300,37,0,7);
- ctx.fillStyle="white";ctx.fill();
- ctx.lineWidth=8;ctx.strokeStyle="#ffcf35";ctx.stroke();
- ctx.fillStyle="#241442";ctx.font="bold 20px Arial";
- ctx.textAlign="center";ctx.fillText("GO",300,307);
-}
-
-function updateWheel(){
- if(busy)return;
- drawWheel();
- $("result").textContent=names.length+" টি নাম প্রস্তুত";
-}
-function addName(){
- if(busy)return;
- let value=$("newName").value.trim();
- if(!value)return alert("একটি নাম লিখুন!");
- list.value+=(list.value.trim()?"\n":"")+value;
- $("newName").value="";
- updateWheel();
-}
-function clearNames(){
- if(busy)return;
- if(!confirm("সব নাম মুছবেন?"))return;
- list.value="";
- rotation=0;
- canvas.style.transition="none";
- canvas.style.transform="rotate(0deg)";
- requestAnimationFrame(()=>{
-  canvas.style.transition="transform 5s cubic-bezier(.12,.75,.15,1)";
-  drawWheel();
- });
- $("result").textContent="নতুন নাম যোগ করুন!";
-}
-function changeDesign(){drawWheel()}
-
-function saveList(){
- let name=$("listName").value.trim();
- if(!name)return alert("তালিকার নাম লিখুন!");
- if(!getNames().length)return alert("আগে নাম যোগ করুন!");
- let data=JSON.parse(localStorage.getItem("lw_lists")||"{}");
- data[name]=list.value;
- localStorage.setItem("lw_lists",JSON.stringify(data));
- refreshLists();
- $("savedLists").value=name;
- alert("তালিকা সংরক্ষণ হয়েছে!");
-}
-function refreshLists(){
- let data=JSON.parse(localStorage.getItem("lw_lists")||"{}");
- $("savedLists").innerHTML='<option value="">Saved Lists</option>';
- Object.keys(data).forEach(name=>{
-  let opt=document.createElement("option");
-  opt.value=name;opt.textContent=name;
-  $("savedLists").appendChild(opt);
- });
-}
-function loadList(){
- let name=$("savedLists").value;
- if(!name)return;
- let data=JSON.parse(localStorage.getItem("lw_lists")||"{}");
- if(data[name]!==undefined){
-  list.value=data[name];updateWheel();
  }
-}
-function deleteList(){
- let name=$("savedLists").value;
- if(!name)return alert("একটি তালিকা নির্বাচন করুন!");
- let data=JSON.parse(localStorage.getItem("lw_lists")||"{}");
- delete data[name];
- localStorage.setItem("lw_lists",JSON.stringify(data));
- refreshLists();
+
+ ctx.beginPath();
+ ctx.arc(0,0,65,0,Math.PI*2);
+ ctx.fillStyle='#ffcf24';
+ ctx.fill();
+ ctx.lineWidth=8;
+ ctx.strokeStyle='#fff';
+ ctx.stroke();
+ ctx.fillStyle='#552400';
+ ctx.font='bold 38px system-ui';
+ ctx.textAlign='center';
+ ctx.textBaseline='middle';
+ ctx.fillText('GO',0,2);
+ ctx.restore();
 }
 
-function beep(freq=650){
- if(!sound)return;
- try{
-  let a=new(window.AudioContext||window.webkitAudioContext)();
-  let o=a.createOscillator(),g=a.createGain();
-  o.connect(g);g.connect(a.destination);
-  o.frequency.value=freq;g.gain.value=.1;
-  o.start();g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.2);
-  o.stop(a.currentTime+.2);
-  o.onended=()=>a.close();
- }catch(e){}
+function renderNames(){
+ $('nameList').innerHTML='';
+ names.forEach((name,i)=>{
+  let el=document.createElement('span');
+  el.className='chip';
+  el.textContent=name;
+  let x=document.createElement('button');
+  x.textContent='×';
+  x.onclick=()=>{
+   names.splice(i,1);
+   renderNames();
+  };
+  el.appendChild(x);
+  $('nameList').appendChild(el);
+ });
+ draw();
 }
-function toggleSound(){
- sound=!sound;
- $("soundText").textContent=sound?"ON":"OFF";
+
+function toast(t){
+ $('toast').textContent=t;
+ $('toast').style.display='block';
+ setTimeout(()=>$('toast').style.display='none',2100);
 }
-function toggleMode(){
- document.body.classList.toggle("light");
- localStorage.setItem("lw_light",document.body.classList.contains("light"));
+
+function addName(){
+ let v=$('nameInput').value.trim();
+ if(!v)return toast('আগে একটি নাম লিখুন');
+ if(names.length>=40)return toast('সর্বোচ্চ ৪০টি নাম যোগ করা যাবে');
+ names.push(v);
+ $('nameInput').value='';
+ renderNames();
 }
 
 function spin(){
- if(busy)return;
- drawWheel();
- if(names.length<2)return alert("কমপক্ষে ২টি নাম যোগ করুন!");
- busy=true;$("spinBtn").disabled=true;
- $("result").textContent="🎡 ঘুরছে...";
- let winner=Math.floor(Math.random()*names.length);
- let arc=2*Math.PI/names.length;
- let center=-Math.PI/2+(winner+.5)*arc;
- let desired=(((-Math.PI/2-center)%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
- let current=((rotation%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
- rotation+=Math.PI*2*7+(desired-current+2*Math.PI)%(2*Math.PI);
- canvas.style.transform=`rotate(${rotation}rad)`;
- setTimeout(()=>{
-  let name=names[winner];
-  $("result").textContent="🏆 বিজয়ী: "+name;
-  winners.unshift({name,date:new Date().toLocaleString()});
-  localStorage.setItem("lw_winners",JSON.stringify(winners));
-  showHistory();celebrate();beep(850);
-  busy=false;$("spinBtn").disabled=false;
- },5200);
-}
+ if(spinning)return;
+ if(names.length<2)return toast('চাকা ঘোরাতে অন্তত ২টি নাম দিন');
 
-function removeWinner(){
- if(busy)return;
- let name=$("result").textContent.replace("🏆 বিজয়ী: ","");
- if(!name||name===$("result").textContent)return;
- let arr=getNames();
- let index=arr.indexOf(name);
- if(index<0)return;
- arr.splice(index,1);
- list.value=arr.join("\n");
- updateWheel();
- $("result").textContent="বিজয়ীকে তালিকা থেকে বাদ দেওয়া হয়েছে।";
-}
-function showHistory(){
- $("history").innerHTML="";
- if(!winners.length){
-  $("history").textContent="এখনো কোনো বিজয়ী নেই।";return;
+ spinning=true;
+ $('spinBtn').disabled=true;
+ $('winner').textContent='ঘুরছে...';
+
+ let start=angle;
+ let turns=7+Math.random()*4;
+ let extra=Math.random()*Math.PI*2;
+ let target=start+turns*Math.PI*2+extra;
+ let duration=4300;
+ let begin=performance.now();
+
+ function frame(now){
+  let p=Math.min((now-begin)/duration,1);
+  let ease=1-Math.pow(1-p,4);
+  angle=start+(target-start)*ease;
+  draw();
+
+  if(p<1){
+   requestAnimationFrame(frame);
+  }else{
+   spinning=false;
+   $('spinBtn').disabled=false;
+
+   let a=((Math.PI*2-((angle%(Math.PI*2))+Math.PI*2)%(Math.PI*2))%(Math.PI*2));
+   let n=names.length;
+   let idx=Math.floor(a/(Math.PI*2/n))%n;
+
+   lastWinner=names[idx];
+   $('winner').textContent=lastWinner;
+   $('winnerNote').textContent='অভিনন্দন! আপনি বিজয়ী 🎉';
+
+   history.unshift({
+    name:lastWinner,
+    date:new Date().toLocaleString()
+   });
+
+   renderHistory();
+
+   if(sound&&'vibrate'in navigator){
+    navigator.vibrate([100,50,150]);
+   }
+  }
  }
- winners.forEach((w,i)=>{
-  let p=document.createElement("p");
-  p.textContent=(i+1)+". 🏆 "+w.name+" — "+w.date;
-  $("history").appendChild(p);
- });
-}
-function clearHistory(){
- if(!confirm("সব বিজয়ীর ইতিহাস মুছবেন?"))return;
- winners=[];
- localStorage.removeItem("lw_winners");
- showHistory();
-}
-function downloadHistory(){
- if(!winners.length)return alert("কোনো ইতিহাস নেই!");
- let text="LUCKY WHEEL WINNER HISTORY\n\n"+
- winners.map((w,i)=>(i+1)+". "+w.name+" - "+w.date).join("\n");
- let a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
- a.download="lucky-wheel-history.txt";a.click();
- URL.revokeObjectURL(a.href);
+ requestAnimationFrame(frame);
 }
 
-// Celebration animation
-const conf=$("confetti"),cc=conf.getContext("2d");
-let particles=[],frame=0;
-function celebrate(){
- conf.width=innerWidth;conf.height=innerHeight;
- particles=Array.from({length:150},()=>({
-  x:Math.random()*conf.width,y:-Math.random()*conf.height,
-  vx:(Math.random()-.5)*5,vy:2+Math.random()*5,
-  size:4+Math.random()*7,color:palettes[+$("design").value][Math.floor(Math.random()*palettes[+$("design").value].length)]
- }));
- frame=160;animateConfetti();
+function renderHistory(){
+ $('historyList').innerHTML=history.length
+ ?history.map((h,i)=>`<div class="historyitem">${i+1}. 🏆 ${escapeHtml(h.name)} <small>— ${escapeHtml(h.date)}</small></div>`).join('')
+ :'এখনো কোনো বিজয়ী নেই';
 }
-function animateConfetti(){
- if(frame<=0){cc.clearRect(0,0,conf.width,conf.height);return}
- cc.clearRect(0,0,conf.width,conf.height);
- particles.forEach(p=>{
-  p.x+=p.vx;p.y+=p.vy;
-  cc.fillStyle=p.color;
-  cc.fillRect(p.x,p.y,p.size,p.size*1.5);
+
+function escapeHtml(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function renderSaved(){
+ $('savedList').innerHTML=saved.length
+ ?saved.map((list,i)=>`<div class="historyitem">${escapeHtml(list.label)} (${list.names.length} names) <button class="btn" onclick="loadSaved(${i})">Load</button></div>`).join('')
+ :'কোনো তালিকা সেভ করা হয়নি';
+}
+
+window.loadSaved=i=>{
+ names=[...saved[i].names];
+ renderNames();
+ toast('নামগুলো লোড হয়েছে');
+};
+
+$('addBtn').onclick=addName;
+$('nameInput').addEventListener('keydown',e=>{
+ if(e.key==='Enter')addName();
+});
+
+$('spinBtn').onclick=spin;
+$('againBtn').onclick=spin;
+
+$('removeBtn').onclick=()=>{
+ if(!lastWinner)return toast('এখনো কোনো বিজয়ী নেই');
+ let i=names.indexOf(lastWinner);
+ if(i>=0)names.splice(i,1);
+ lastWinner='';
+ $('winner').textContent='Ready?';
+ $('winnerNote').textContent='বিজয়ীকে তালিকা থেকে সরানো হয়েছে';
+ renderNames();
+};
+
+document.querySelectorAll('[data-palette]').forEach(b=>{
+ b.onclick=()=>{
+  palette=b.dataset.palette;
+  draw();
+ };
+});
+
+$('soundBtn').onclick=()=>{
+ sound=!sound;
+ $('soundBtn').textContent=sound?'🔊 Sound ON':'🔇 Sound OFF';
+};
+
+$('themeBtn').onclick=()=>{
+ document.body.classList.toggle('light');
+ if(document.body.classList.contains('light')){
+  document.body.style.background='linear-gradient(140deg,#eee5ff,#fff)';
+  document.body.style.color='#241044';
+ }else{
+  document.body.style.background='';
+  document.body.style.color='';
+ }
+};
+
+$('historyBtn').onclick=()=>{
+ $('historyPanel').classList.toggle('hidden');
+ renderHistory();
+};
+
+$('saveBtn').onclick=()=>{
+ if(!names.length)return toast('সেভ করার মতো নাম নেই');
+ saved.unshift({
+  label:'My List '+new Date().toLocaleDateString(),
+  names:[...names]
  });
- frame--;
- requestAnimationFrame(animateConfetti);
-}
-window.addEventListener("resize",()=>{conf.width=innerWidth;conf.height=innerHeight});
-if(localStorage.getItem("lw_light")==="true")document.body.classList.add("light");
-refreshLists();showHistory();drawWheel();
+ localStorage.setItem('lw_saved',JSON.stringify(saved));
+ renderSaved();
+ toast('নাম তালিকা সেভ হয়েছে');
+};
+
+$('downloadBtn').onclick=()=>{
+ let content='Lucky Wheel Winner History\n'+history.map((h,i)=>(i+1)+'. '+h.name+' - '+h.date).join('\n');
+ let blob=new Blob([content],{type:'text/plain'});
+ let a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='lucky-wheel-history.txt';
+ a.click();
+ URL.revokeObjectURL(a.href);
+};
+
+$('clearBtn').onclick=()=>{
+ if(confirm('সব নাম মুছে ফেলবেন?')){
+  names=[];
+  lastWinner='';
+  $('winner').textContent='Ready?';
+  renderNames();
+ }
+};
+
+document.querySelectorAll('[data-tab]').forEach(b=>{
+ b.onclick=()=>{
+  let t=b.dataset.tab;
+
+  if(t==='history'){
+   $('historyPanel').classList.remove('hidden');
+   $('savedPanel').classList.add('hidden');
+   renderHistory();
+  }else if(t==='saved'){
+   $('savedPanel').classList.remove('hidden');
+   $('historyPanel').classList.add('hidden');
+   renderSaved();
+  }else if(t==='settings'){
+   toast('Theme ও Sound উপরের বাটনে পাবেন');
+  }else{
+   $('historyPanel').classList.add('hidden');
+   $('savedPanel').classList.add('hidden');
+   window.scrollTo({top:0,behavior:'smooth'});
+  }
+ };
+});
+
+renderNames();
+renderHistory();
+renderSaved();
 </script>
 </body>
 </html>
