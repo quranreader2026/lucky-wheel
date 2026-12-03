@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky Wheel - Spin & Win</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:20px 12px;
+ background:radial-gradient(circle at top,#392078,#100b29 65%);
+ color:white;font-family:Arial,sans-serif;text-align:center
+}
+h1{color:#ffdf65;font-size:32px;margin:12px}
+.sub{color:#cfc6f7}
+.card{
+ max-width:520px;margin:20px auto;padding:20px;
+ background:#ffffff12;border:1px solid #ffffff30;
+ border-radius:24px;box-shadow:0 15px 45px #0007
+}
+#wheelBox{position:relative;width:min(85vw,370px);margin:25px auto}
+canvas{
+ width:100%;display:block;border:9px solid #ffda55;
+ border-radius:50%;box-shadow:0 0 25px #ffba00aa;
+ transition:transform 5s cubic-bezier(.12,.75,.15,1)
+}
+#pointer{
+ position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+ border-left:19px solid transparent;
+ border-right:19px solid transparent;
+ border-top:40px solid white;z-index:2;
+ filter:drop-shadow(0 3px 4px black)
+}
+button{
+ border:0;border-radius:12px;padding:13px 18px;
+ font-size:15px;font-weight:bold;cursor:pointer;margin:5px
+}
+button:disabled{opacity:.5}
+.spin{background:#ffcf35;color:#241342;font-size:19px}
+.purple{background:#7653e8;color:white}
+.red{background:#e84b68;color:white}
+input,textarea{
+ width:100%;padding:13px;margin:7px 0;
+ background:#171337;border:1px solid #ffffff44;
+ border-radius:10px;color:white;font-size:16px
+}
+textarea{height:115px;resize:vertical}
+#result{
+ font-size:23px;color:#ffe36a;font-weight:bold;
+ min-height:35px;margin:18px 0
+}
+.small{font-size:12px;color:#c8c3e7}
+.history{
+ text-align:left;background:#ffffff0c;padding:12px;
+ border-radius:12px;margin-top:15px
+}
+.history p{margin:7px 0;font-size:14px}
+</style>
+</head>
+<body>
+
+<h1>🎡 LUCKY WHEEL</h1>
+<p class="sub">Add Names • Spin • Get Winner</p>
+
+<div class="card">
+
+ <div id="wheelBox">
+  <div id="pointer"></div>
+  <canvas id="wheel" width="600" height="600"></canvas>
+ </div>
+
+ <div id="result">🎯 Ready to Spin!</div>
+
+ <button class="spin" id="spinBtn" onclick="spin()">🎡 SPIN NOW</button>
+ <button class="purple" onclick="soundToggle()">
+ 🔊 Sound: <span id="soundLabel">ON</span>
+ </button>
+
+ <hr style="border-color:#ffffff30;margin:22px 0">
+
+ <h3>➕ Add New Name</h3>
+ <input id="newName" placeholder="নাম লিখুন...">
+ <button class="spin" onclick="addName()">+ Add Name</button>
+
+ <h3>📝 Your Name List</h3>
+ <textarea id="nameList" placeholder="প্রতি লাইনে একটি নাম লিখুন">Tanvir
+Habib
+Rahim
+Karim
+Hasan
+Nayeem</textarea>
+
+ <button class="purple" onclick="updateWheel()">Update Wheel</button>
+ <button class="red" onclick="clearNames()">Clear All</button>
+
+ <div class="history">
+  <b>🏆 Winner History</b>
+  <div id="history"></div>
+ </div>
+
+ <p class="small">Made with ❤️ | Lucky Wheel</p>
+</div>
+
+<script>
+const canvas=document.getElementById("wheel");
+const ctx=canvas.getContext("2d");
+const list=document.getElementById("nameList");
+const result=document.getElementById("result");
+const spinBtn=document.getElementById("spinBtn");
+
+const colors=[
+ "#ff4757","#ffa502","#2ed573","#1e90ff",
+ "#a55eea","#ff6b81","#00cec9","#e056fd",
+ "#f39c12","#3498db","#e84393","#6c5ce7"
+];
+
+let names=list.value.split("\n").filter(x=>x.trim());
+let rotation=0;
+let busy=false;
+let soundOn=true;
+let history=[];
+let audio=null;
+
+function drawWheel(){
+ names=list.value.split("\n").map(x=>x.trim()).filter(Boolean);
+ const n=names.length;
+ ctx.clearRect(0,0,600,600);
+
+ if(!n){
+  ctx.fillStyle="#555";
+  ctx.beginPath();ctx.arc(300,300,285,0,Math.PI*2);ctx.fill();
+  return;
+ }
+
+ const arc=Math.PI*2/n;
+ for(let i=0;i<n;i++){
+  const start=-Math.PI/2+i*arc;
+  const end=start+arc;
+
+  ctx.beginPath();
+  ctx.moveTo(300,300);
+  ctx.arc(300,300,285,start,end);
+  ctx.closePath();
+  ctx.fillStyle=colors[i%colors.length];
+  ctx.fill();
+  ctx.strokeStyle="white";
+  ctx.lineWidth=3;
+  ctx.stroke();
+
+  ctx.save();
+  ctx.translate(300,300);
+  ctx.rotate(start+arc/2);
+  ctx.textAlign="right";
+  ctx.fillStyle="white";
+  ctx.font="bold 23px Arial";
+
+  let text=names[i];
+  while(ctx.measureText(text).width>220 && text.length>4){
+   text=text.slice(0,-1);
+  }
+  if(text!==names[i])text+="…";
+
+  ctx.fillText(text,260,8);
+  ctx.restore();
+ }
+
+ ctx.beginPath();
+ ctx.arc(300,300,37,0,Math.PI*2);
+ ctx.fillStyle="white";
+ ctx.fill();
+ ctx.strokeStyle="#ffcc33";
+ ctx.lineWidth=8;
+ ctx.stroke();
+ ctx.fillStyle="#241342";
+ ctx.font="bold 20px Arial";
+ ctx.textAlign="center";
+ ctx.fillText("GO",300,307);
+}
+
+function updateWheel(){
+ if(busy)return;
+ drawWheel();
+ result.textContent=names.length+" টি নাম প্রস্তুত";
+}
+
+function addName(){
+ const field=document.getElementById("newName");
+ const value=field.value.trim();
+ if(!value)return alert("একটি নাম লিখুন!");
+ if(busy)return;
+ list.value+=(list.value.trim()?"\n":"")+value;
+ field.value="";
+ updateWheel();
+}
+
+function clearNames(){
+ if(busy)return;
+ if(!confirm("সব নাম মুছে ফেলবেন?"))return;
+ list.value="";
+ history=[];
+ document.getElementById("history").innerHTML="";
+ rotation=0;
+ canvas.style.transition="none";
+ canvas.style.transform="rotate(0deg)";
+ requestAnimationFrame(()=>{
+  canvas.style.transition="transform 5s cubic-bezier(.12,.75,.15,1)";
+  drawWheel();
+ });
+ result.textContent="নতুন নাম যোগ করুন!";
+}
+
+function beep(freq=600){
+ if(!soundOn)return;
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==="suspended")audio.resume();
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
+  osc.connect(gain);
+  gain.connect(audio.destination);
+  osc.frequency.value=freq;
+  gain.gain.value=.12;
+  osc.start();
+  gain.gain.exponentialRampToValueAtTime(
+   .001,audio.currentTime+.2
+  );
+  osc.stop(audio.currentTime+.2);
+ }catch(e){}
+}
+
+function soundToggle(){
+ soundOn=!soundOn;
+ document.getElementById("soundLabel").textContent=
+  soundOn?"ON":"OFF";
+}
+
+function spin(){
+ if(busy)return;
+ drawWheel();
+
+ if(names.length<2){
+  alert("কমপক্ষে ২টি নাম যোগ করুন!");
+  return;
+ }
+
+ busy=true;
+ spinBtn.disabled=true;
+ result.textContent="🎡 ঘুরছে...";
+
+ const n=names.length;
+ const winner=Math.floor(Math.random()*n);
+ const arc=2*Math.PI/n;
+
+ const center=-Math.PI/2+(winner+.5)*arc;
+ const desired=(((-Math.PI/2-center)%(2*Math.PI))
+  +2*Math.PI)%(2*Math.PI);
+
+ const current=((rotation%(2*Math.PI))+2*Math.PI)
+  %(2*Math.PI);
+
+ const extra=(desired-current+2*Math.PI)%(2*Math.PI);
+
+ rotation+=Math.PI*2*7+extra;
+ canvas.style.transform=`rotate(${rotation}rad)`;
+
+ setTimeout(()=>{
+  const winnerName=names[winner];
+  result.textContent="🏆 বিজয়ী: "+winnerName;
+  history.unshift(winnerName);
+
+  document.getElementById("history").innerHTML=
+   history.slice(0,10).map((name,i)=>
+    `<p>${i+1}. 🏆 ${escapeHTML(name)}</p>`
+   ).join("");
+
+  beep(850);
+  busy=false;
+  spinBtn.disabled=false;
+ },5100);
+}
+
+function escapeHTML(text){
+ return text.replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#039;"
+ }[char]));
+}
+
+drawWheel();
+</script>
+</body>
+</html>
