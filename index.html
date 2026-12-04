@@ -3,80 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10051e">
+<meta name="theme-color" content="#190525">
 <title>Lucky Wheel + Love Spin</title>
 <style>
-:root{--bg:#09051d;--panel:#170b35;--purple:#8b19ff;--gold:#ffd52a;--text:#fff;--muted:#c9b9ee;--line:#7132c7}
+:root{
+ --bg:#10051d;--panel:#210b36;--panel2:#2b0d48;--pink:#ff2db2;--pink2:#ff78d0;
+ --purple:#8b28ff;--purple2:#bd63ff;--gold:#ffd85a;--text:#fff;--muted:#e0c9f1;
+ --line:#b33cff;--green:#00d995;--shadow:0 0 22px #f02cbd55,0 12px 35px #0009;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% -10%,#401078 0,#16072e 38%,var(--bg) 78%);color:var(--text);font-family:system-ui,sans-serif;min-height:100vh;padding:16px 12px 90px}
-.wrap{max-width:1100px;margin:auto}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.brand{font-weight:900;font-size:clamp(25px,5vw,38px);color:#ffdb48;text-shadow:0 3px 0 #a34c00,0 0 22px #ff9e00}
-.tag{color:#d9c6ff;margin-top:-4px}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#6d1682 0,#2b0c49 32%,#10051d 75%);color:var(--text);font-family:system-ui,-apple-system,sans-serif;min-height:100vh;padding:14px 12px 94px}
+button,input{font:inherit}
+button{touch-action:manipulation}
+.wrap{max-width:1160px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.brand{font-weight:1000;font-size:clamp(25px,5vw,39px);background:linear-gradient(90deg,#fff08a,#ff8bda,#c78aff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 24px #ff4fc977}
+.tag{color:#f2d8ff;margin-top:-3px;font-weight:650}
 .tools,.actions{display:flex;gap:8px;flex-wrap:wrap}
-.smallbtn,.btn{border:1px solid #8d39ed;background:linear-gradient(135deg,#391078,#19083c);color:white;border-radius:30px;padding:10px 14px;font-weight:700;cursor:pointer}
-.btn.primary{background:linear-gradient(135deg,#c000ff,#6514db)}
-.btn.green{background:linear-gradient(135deg,#00ce7b,#00894e);border-color:#00ef9a}
-.switcher{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 16px}
-.switcher button{flex:1;min-width:140px;padding:13px;border-radius:15px;border:1px solid #8750c6;background:#1b0c37;color:#fff;font-weight:900;font-size:16px}
-.switcher button.active{background:linear-gradient(135deg,#a92cff,#ed367f);border-color:#ff9ac9;box-shadow:0 0 18px #e43caa66}
-.panel{background:linear-gradient(145deg,#24104cdd,#100724ee);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 12px 35px #0008,inset 0 0 22px #8a29ff18}
+.smallbtn,.btn{border:1px solid #db68ff;background:linear-gradient(135deg,#481078,#260a46);color:white;border-radius:30px;padding:10px 14px;font-weight:750;cursor:pointer;box-shadow:0 0 12px #c12cff30}
+.smallbtn:active,.btn:active,.feature:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(120deg,#ff24a8,#a516ff);border-color:#ffb4e8;box-shadow:0 0 18px #ff27ba66}
+.btn.green{background:linear-gradient(120deg,#00d995,#078b75);border-color:#75ffe0}
+.switcher{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 16px}
+.switcher button{flex:1;min-width:140px;padding:14px;border-radius:17px;border:1px solid #b14cff;background:linear-gradient(135deg,#260a43,#42106b);color:#fff;font-weight:950;font-size:17px;cursor:pointer}
+.switcher button.active{background:linear-gradient(110deg,#ff1ca8,#a500ff);border-color:#ffb5e8;box-shadow:0 0 22px #ff39c6aa}
+.panel{background:linear-gradient(145deg,#35104feF,#1a082df5);border:1px solid #a93cff;border-radius:23px;padding:16px;box-shadow:var(--shadow),inset 0 0 24px #d62bff12}
 .layout{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:center}
-.wheelbox{position:relative;max-width:520px;margin:auto}
-.pointer{position:absolute;z-index:3;top:-4px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:21px solid transparent;border-right:21px solid transparent;border-top:42px solid #ff315b;filter:drop-shadow(0 3px 3px #000)}
-canvas{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 20px #0009)}
+.wheelbox{position:relative;max-width:520px;margin:auto;width:100%}
+.pointer{position:absolute;z-index:3;top:-4px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:21px solid transparent;border-right:21px solid transparent;border-top:42px solid #ff43b7;filter:drop-shadow(0 0 8px #ff7bd7)}
+canvas{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 24px #000b)}
 .spinrow{text-align:center;margin-top:14px}
-.spin{font-size:21px;padding:13px 42px;border:0;border-radius:50px;background:linear-gradient(135deg,#fff06b,#ff9d00);color:#542400;font-weight:1000;box-shadow:0 5px 0 #9c4d00,0 0 25px #ffbd22aa;cursor:pointer}
-.spin:disabled{opacity:.55}
-h2{margin:0 0 12px;color:#ffe36b;font-size:20px}
-.winner{min-height:175px;border:1px solid #e5aaff;border-radius:20px;text-align:center;padding:16px;background:radial-gradient(circle,#51218b,#180936 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.spin{font-size:21px;padding:14px 42px;border:1px solid #ffe2ff;border-radius:50px;background:linear-gradient(120deg,#ff31b2,#a30dff);color:white;font-weight:1000;box-shadow:0 5px 0 #6b126e,0 0 28px #ff42c9aa;cursor:pointer}
+.spin:disabled{opacity:.55;cursor:not-allowed}
+h2{margin:0 0 12px;color:#ffd8f5;font-size:20px}
+.winner{min-height:175px;border:1px solid #ff8bdd;border-radius:20px;text-align:center;padding:16px;background:radial-gradient(circle,#70228c,#240b3d 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:inset 0 0 24px #ff38c633}
 .trophy{font-size:38px}
-.winnername{font-size:clamp(26px,5vw,38px);font-weight:900;color:#ffdf54;overflow-wrap:anywhere}
+.winnername{font-size:clamp(26px,5vw,38px);font-weight:950;color:#ffe16b;overflow-wrap:anywhere;text-shadow:0 0 18px #ffb52f88}
 .muted{color:var(--muted);font-size:14px}
 .section{margin-top:16px}
 .inputrow{display:flex;gap:8px}
-.inputrow input,.person-form input[type=text]{width:100%;min-width:0;background:#2b1750;border:1px solid #9c5be8;color:white;border-radius:13px;padding:12px;font-size:16px;outline:none}
-input::placeholder{color:#c5a9e9}
+.inputrow input,.person-form input[type=text],.tool-input{width:100%;min-width:0;background:#230e3d;border:1px solid #c45bff;color:white;border-radius:13px;padding:12px;font-size:16px;outline:none}
+input:focus{border-color:#ff8bdb;box-shadow:0 0 0 3px #ff4bc52b}
+input::placeholder{color:#cdb1df}
 .name-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.chip{background:#32145d;border:1px solid #8143c7;border-radius:30px;padding:7px 11px;color:#f5eaff;font-size:14px}
-.chip button{background:none;border:0;color:#ff8da8;margin-left:5px;cursor:pointer}
-.featuregrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
-.feature{border:1px solid #7132c7;border-radius:15px;background:linear-gradient(140deg,#25104e,#130829);padding:13px 7px;text-align:center;color:#fff;font-weight:750;cursor:pointer}
-.feature span{display:block;font-size:23px;margin-bottom:4px}
+.chip{background:linear-gradient(135deg,#4c1768,#30104e);border:1px solid #bc5bff;border-radius:30px;padding:7px 11px;color:#fff0ff;font-size:14px}
+.chip button{background:none;border:0;color:#ff9ccf;margin-left:5px;cursor:pointer}
+.featuregrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.feature{border:1px solid #b345ff;border-radius:17px;background:linear-gradient(145deg,#42105e,#1c092f);padding:13px 7px;text-align:center;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 0 16px #d42cff22}
+.feature span{display:block;font-size:25px;margin-bottom:4px}
 .hidden{display:none!important}
-.historyitem{padding:9px;border-bottom:1px solid #ffffff18;color:#eee}
-.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#25104e;border:1px solid #b36cff;border-radius:30px;padding:10px 16px;display:none;z-index:20;max-width:90%;text-align:center}
-.bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#100625f2;border-top:1px solid #7132c7;display:flex;justify-content:center;gap:clamp(16px,8vw,90px);padding:9px 8px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
-.bottom button{background:none;border:0;color:#cdb8f5;font-weight:700;cursor:pointer;font-size:12px}
-.bottom b{display:block;font-size:21px}
+.historyitem{padding:10px;border-bottom:1px solid #ffffff20;color:#eee}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#35104f;border:1px solid #ff7bd8;border-radius:30px;padding:10px 16px;display:none;z-index:30;max-width:90%;text-align:center;box-shadow:0 0 22px #ff31ba88}
+.bottom{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#180729ed;border-top:1px solid #c044ff;display:flex;justify-content:center;gap:clamp(12px,7vw,80px);padding:9px 8px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(14px);box-shadow:0 -8px 28px #d42cff20}
+.bottom button{background:none;border:0;color:#e7c8ff;font-weight:750;cursor:pointer;font-size:12px}
+.bottom b{display:block;font-size:21px;color:#ff8bd9}
 .person-form{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:center}
 .person-form .full{grid-column:1/-1}
-.person-form input[type=file]{width:100%;color:#d9c6ff;font-size:13px}
+.person-form input[type=file]{width:100%;color:#ead2ff;font-size:13px}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;margin-top:14px}
-.person{position:relative;border:1px solid #a64b9c;background:linear-gradient(145deg,#39143f,#1a0c30);border-radius:16px;padding:10px;text-align:center;min-width:0}
+.person{position:relative;border:1px solid #d65cb8;background:linear-gradient(145deg,#54144e,#250c3b);border-radius:17px;padding:10px;text-align:center;min-width:0;box-shadow:0 0 14px #ff40b522}
 .person img,.avatar-placeholder{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #ff8fc9;background:#55234e;margin:auto;display:flex;align-items:center;justify-content:center;font-size:30px}
 .person strong{display:block;margin-top:7px;overflow-wrap:anywhere}
-.person small{color:#d9b9d5}
-.person button{margin-top:7px;border:0;border-radius:20px;padding:6px 9px;background:#6b174d;color:#fff;font-weight:700}
+.person small{color:#e9c3e6}
+.person button{margin-top:7px;border:0;border-radius:20px;padding:6px 9px;background:#8e1c76;color:#fff;font-weight:750}
 .mode-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .mode-row button{flex:1;min-width:130px}
 .love-winner{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}
-.love-result-card{min-width:120px;max-width:46%;text-align:center;background:#38123b;border:1px solid #ff8fc9;border-radius:16px;padding:10px}
+.love-result-card{min-width:120px;max-width:46%;text-align:center;background:#451343;border:1px solid #ff8fc9;border-radius:16px;padding:10px}
 .love-result-card img,.love-result-card .avatar-placeholder{width:88px;height:88px}
 .love-result-card b{display:block;margin-top:7px;overflow-wrap:anywhere}
 .heart{font-size:28px;color:#ff77b8}
-.note{font-size:12px;color:#d7bde7;line-height:1.5}
-@media(max-width:760px){body{padding:12px 9px 86px}.layout{grid-template-columns:1fr}.panel{padding:13px}.featuregrid{grid-template-columns:repeat(2,1fr)}.brand{font-size:28px}.wheelbox{max-width:430px}.person-form{grid-template-columns:1fr}.person-form .full{grid-column:auto}.bottom{gap:0;justify-content:space-around}}
+.note{font-size:12px;color:#e4c6ed;line-height:1.5}
+.extra-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.extra-card{border:1px solid #bd55ff;border-radius:18px;padding:14px;background:linear-gradient(145deg,#421052,#210b38);text-align:center;box-shadow:0 0 18px #f02cbd22}
+.extra-card .emoji{font-size:30px}
+.extra-card h3{margin:5px 0;color:#ffd7f2;font-size:16px}
+.extra-card p{font-size:12px;color:#e7c9f1}
+.score{font-size:35px;font-weight:1000;color:#ff8bd8;text-shadow:0 0 18px #ff37bd}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:10px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:13px;border:2px solid #ff7bd4}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{padding:12px;text-align:center;border:1px solid #bc55ff;border-radius:15px;background:#2c0e47}
+.stat strong{display:block;font-size:25px;color:#ff8bd9}
+.tool-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.confetti{position:fixed;top:-20px;width:9px;height:14px;z-index:50;pointer-events:none;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:760px){
+ body{padding:12px 9px 86px}.layout{grid-template-columns:1fr}.panel{padding:13px}
+ .featuregrid{grid-template-columns:repeat(2,1fr)}.brand{font-size:28px}
+ .wheelbox{max-width:430px}.person-form{grid-template-columns:1fr}.person-form .full{grid-column:auto}
+ .bottom{gap:0;justify-content:space-around}.extra-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:390px){.extra-grid{grid-template-columns:1fr}.spin{padding:12px 28px}.tools{width:100%}.smallbtn{flex:1}}
+body.soft-theme{background:radial-gradient(ellipse at 50% -15%,#8a2b78 0,#4a1b68 38%,#21102f 80%)}
 </style>
 </head>
 <body>
 <div class="toast" id="toast"></div>
 <div class="wrap">
 <header class="top">
- <div><div class="brand">👑 Lucky Wheel</div><div class="tag">Spin • Win • Be Happy</div></div>
- <div class="tools"><button class="smallbtn" id="themeBtn">☀️ Theme</button><button class="smallbtn" id="soundBtn">🔊 Sound ON</button></div>
+ <div><div class="brand">👑 Lucky Wheel <span style="color:#ff75d2">+ Love Spin</span></div><div class="tag">Spin • Win • Be Happy 💗</div></div>
+ <div class="tools"><button class="smallbtn" id="themeBtn">✨ Theme</button><button class="smallbtn" id="soundBtn">🔊 Sound ON</button></div>
 </header>
-
 <div class="switcher">
  <button id="luckyTab" class="active">👑 Lucky Wheel</button>
  <button id="loveTab">❤️ LOVE SPIN</button>
@@ -86,7 +115,7 @@ input::placeholder{color:#c5a9e9}
  <div class="layout">
   <section class="panel">
    <div class="wheelbox"><div class="pointer"></div><canvas id="wheel" width="700" height="700"></canvas></div>
-   <div class="spinrow"><button class="spin" id="spinBtn">GO / SPIN</button></div>
+   <div class="spinrow"><button class="spin" id="spinBtn">▶ GO / SPIN</button></div>
   </section>
   <section class="panel">
    <h2>🏆 Lucky Winner</h2>
@@ -103,36 +132,47 @@ input::placeholder{color:#c5a9e9}
  </section>
  <section class="panel section hidden" id="historyPanel"><h2>📜 Winner History</h2><div id="historyList" class="muted">এখনো কোনো বিজয়ী নেই</div></section>
  <section class="panel section hidden" id="savedPanel"><h2>💾 Saved Name Lists</h2><div id="savedList" class="muted">কোনো তালিকা সেভ করা হয়নি</div></section>
+ <section class="panel section">
+  <h2>📊 Statistics Dashboard</h2>
+  <div class="stat-grid"><div class="stat">Total Spins<strong id="totalSpins">0</strong></div><div class="stat">Total Winners<strong id="totalWinners">0</strong></div><div class="stat">Names Added<strong id="totalNames">8</strong></div></div>
+ </section>
+ <section class="panel section">
+  <h2>⚙️ Custom Wheel</h2>
+  <div class="inputrow"><input id="centerText" maxlength="8" value="GO" placeholder="চাকার মাঝের লেখা"><button class="btn primary" id="applyCenter">Apply</button></div>
+  <p class="note">চাকার মাঝখানে GO-এর বদলে নিজের পছন্দের ছোট লেখা বসান।</p>
+ </section>
 </main>
 
 <main id="lovePage" class="hidden">
- <section class="panel" style="border-color:#d84e9b;background:linear-gradient(145deg,#40133f,#1c0a2a)">
-  <h2 style="color:#ffacd4;text-align:center;font-size:25px">❤️ LOVE SPIN ❤️</h2>
+ <section class="panel">
+  <h2 style="text-align:center;font-size:25px">❤️ LOVE SPIN ❤️</h2>
   <p class="muted" style="text-align:center">নাম ও ছবি যোগ করুন, তারপর মজার Love Spin খেলুন!</p>
   <div class="mode-row"><button class="btn primary" id="singleMode">💗 Single Love Spin</button><button class="btn" id="coupleMode">💞 Couple Match</button></div>
-  <div class="wheelbox"><div class="pointer" style="border-top-color:#ff70b7"></div><canvas id="loveWheel" width="700" height="700"></canvas></div>
-  <div class="spinrow"><button class="spin" id="loveSpinBtn" style="background:linear-gradient(135deg,#ffd0e8,#ff5fa8);color:#70103d;box-shadow:0 5px 0 #a32261,0 0 25px #ff5fa888">❤️ SPIN LOVE</button></div>
-  <div class="winner" style="margin-top:16px;border-color:#ff8fc9;background:radial-gradient(circle,#77275c,#230d2d)">
-   <div class="heart">💖</div><div class="muted">Your Love Spin Result</div><div class="winnername" id="loveWinner" style="color:#ffacd4">Ready?</div><div class="muted" id="loveNote">স্পিন করলে ফলাফল এখানে দেখা যাবে</div>
+  <div class="wheelbox"><div class="pointer"></div><canvas id="loveWheel" width="700" height="700"></canvas></div>
+  <div class="spinrow"><button class="spin" id="loveSpinBtn">❤️ SPIN LOVE</button></div>
+  <div class="winner" style="margin-top:16px">
+   <div class="heart">💖</div><div class="muted">Your Love Spin Result</div><div class="winnername" id="loveWinner">Ready?</div><div class="muted" id="loveNote">স্পিন করলে ফলাফল এখানে দেখা যাবে</div>
    <div class="love-winner" id="loveResultPeople"></div>
   </div>
-  <p class="note" style="text-align:center;margin-top:10px">Couple Match-এর ফলাফল শুধুই বিনোদনের জন্য—এটি বাস্তব ভালোবাসা বা সম্পর্কের মাপ নয়।</p>
+  <p class="note" style="text-align:center;margin-top:10px">Love Spin ও Love Percentage শুধুই বিনোদনের জন্য। এগুলো বাস্তব অনুভূতি বা সম্পর্কের মাপ নয়।</p>
  </section>
-
- <section class="panel section" style="border-color:#d84e9b">
-  <h2 style="color:#ffacd4">🖼️ নাম ও ছবি যোগ করুন</h2>
-  <div class="person-form">
-   <input id="personName" type="text" maxlength="30" placeholder="নাম লিখুন">
-   <input id="personPhoto" type="file" accept="image/*">
-   <button class="btn primary full" id="addPerson">＋ নাম ও ছবি যোগ করুন</button>
-  </div>
+ <section class="panel section">
+  <h2>🖼️ নাম ও ছবি যোগ করুন</h2>
+  <div class="person-form"><input id="personName" type="text" maxlength="30" placeholder="নাম লিখুন"><input id="personPhoto" type="file" accept="image/*"><button class="btn primary full" id="addPerson">＋ নাম ও ছবি যোগ করুন</button></div>
   <div class="note" style="margin-top:8px">ছবি না দিলেও নাম যোগ করা যাবে। ছবি ও নাম এই ফোনের ব্রাউজারে সেভ থাকবে।</div>
   <div class="people" id="peopleList"></div>
   <div class="actions" style="justify-content:center;margin-top:12px"><button class="btn" id="clearPeople">🗑️ সব নাম মুছুন</button><button class="btn" id="exportPeople">⬇️ নামের তালিকা ডাউনলোড</button></div>
  </section>
+ <section class="extra-grid">
+  <div class="extra-card"><div class="emoji">💞</div><h3>Love Percentage</h3><div class="score" id="loveScore">--%</div><input class="tool-input" id="scoreName1" placeholder="প্রথম নাম"><input class="tool-input" id="scoreName2" placeholder="দ্বিতীয় নাম" style="margin-top:7px"><button class="btn primary" id="scoreBtn" style="margin-top:8px">Check Score</button><p class="note">মজার র‍্যান্ডম স্কোর</p></div>
+  <div class="extra-card"><div class="emoji">💌</div><h3>Love Questions</h3><p id="questionText">একটি মজার প্রশ্ন দেখতে চাপ দিন!</p><button class="btn primary" id="questionBtn">Show Question</button></div>
+  <div class="extra-card"><div class="emoji">🎉</div><h3>Winner Celebration</h3><p>স্পিনের ফলাফল উদযাপন করুন!</p><button class="btn primary" id="celebrateBtn">Celebrate 🎊</button></div>
+ </section>
+ <section class="panel section">
+  <h2>🖼️ Love Photo Gallery</h2><p class="note">আপনার যোগ করা ছবিগুলো এখানে দেখা যাবে।</p><div class="gallery" id="photoGallery"><span class="muted">এখনো কোনো ছবি যোগ করা হয়নি</span></div>
+ </section>
 </main>
 </div>
-
 <nav class="bottom">
  <button id="navHome"><b>⌂</b>Home</button><button id="navLove"><b>♥</b>Love Spin</button><button id="navHistory"><b>☷</b>History</button><button id="navSaved"><b>▣</b>Saved</button>
 </nav>
@@ -140,52 +180,62 @@ input::placeholder{color:#c5a9e9}
 <script>
 const $=id=>document.getElementById(id);
 let names=['Tanvir','Rafi','Habib','Rahim','Karim','Hasan','Nayeem','Sakib'];
-let history=[],saved=JSON.parse(localStorage.getItem('lw_saved')||'[]');
-let palette='party',angle=0,spinning=false,sound=true,lastWinner='';
-const palettes={party:['#8c19ff','#ff7a00','#00c96b','#087bff','#ff168c','#00b7a8','#ffb400','#6946ff'],ocean:['#0066cc','#00b8d9','#00a88f','#2646b5','#20c5ff','#086b9b'],sunset:['#ff4b36','#ff8a00','#f6c445','#e83e8c','#8e44ad','#ff6542'],neon:['#f000ff','#00e5ff','#6aff00','#ffdf00','#ff3864','#6844ff']};
-const canvas=$('wheel'),ctx=canvas.getContext('2d');
+let history=[],saved=[];
+try{saved=JSON.parse(localStorage.getItem('lw_saved')||'[]');if(!Array.isArray(saved))saved=[]}catch(e){saved=[]}
+let palette='party',angle=0,spinning=false,sound=true,lastWinner='',centerLabel='GO',totalSpins=0;
+const palettes={party:['#ff27ae','#ff9b22','#00d99b','#217cff','#b72cff','#ff4d79','#ffce38','#713bff'],ocean:['#0066cc','#00b8d9','#00a88f','#5545df','#20c5ff','#086b9b'],sunset:['#ff4b76','#ff8a00','#f6c445','#e83e8c','#8e44ad','#ff6542'],neon:['#f000ff','#00e5ff','#6aff00','#ffdf00','#ff3864','#6844ff']};
+const canvas=$('wheel');
 function drawWheel(c,items,rot,colors,center='GO'){
  const g=c.getContext('2d'),n=Math.max(items.length,1),arc=Math.PI*2/n;
  g.clearRect(0,0,700,700);g.save();g.translate(350,350);g.rotate(rot);
- for(let i=0;i<n;i++){let st=-Math.PI/2+i*arc;g.beginPath();g.moveTo(0,0);g.arc(0,0,320,st,st+arc);g.closePath();g.fillStyle=colors[i%colors.length];g.fill();g.strokeStyle='#fff';g.lineWidth=5;g.stroke();g.save();g.rotate(st+arc/2);g.textAlign='right';g.fillStyle='#fff';g.shadowColor='#000';g.shadowBlur=5;g.font='bold '+(n>12?20:27)+'px system-ui';g.fillText(String(items[i]||'Add names').slice(0,17),285,9);g.restore();}
- g.beginPath();g.arc(0,0,65,0,Math.PI*2);g.fillStyle=center==='GO'?'#ffcf24':'#ff83bd';g.fill();g.lineWidth=8;g.strokeStyle='#fff';g.stroke();g.fillStyle=center==='GO'?'#552400':'#71103e';g.font='bold 34px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(center,0,2);g.restore();
+ for(let i=0;i<n;i++){let st=-Math.PI/2+i*arc;g.beginPath();g.moveTo(0,0);g.arc(0,0,320,st,st+arc);g.closePath();g.fillStyle=colors[i%colors.length];g.fill();g.strokeStyle='#fff';g.lineWidth=5;g.stroke();g.save();g.rotate(st+arc/2);g.textAlign='right';g.fillStyle='#fff';g.shadowColor='#000';g.shadowBlur=6;g.font='bold '+(n>12?20:27)+'px system-ui';g.fillText(String(items[i]||'Add names').slice(0,17),285,9);g.restore();}
+ g.beginPath();g.arc(0,0,65,0,Math.PI*2);g.fillStyle=center==='GO'?'#ffd33d':'#ff79d2';g.fill();g.lineWidth=8;g.strokeStyle='#fff';g.stroke();g.fillStyle='#51103e';g.font='bold 30px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(String(center).slice(0,8),0,2);g.restore();
 }
-function draw(){drawWheel(canvas,names,angle,palettes[palette],'GO')}
-function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
-function renderNames(){$('nameList').innerHTML='';names.forEach((name,i)=>{let el=document.createElement('span');el.className='chip';el.textContent=name;let x=document.createElement('button');x.textContent='×';x.onclick=()=>{names.splice(i,1);renderNames()};el.appendChild(x);$('nameList').appendChild(el)});draw()}
+function draw(){drawWheel(canvas,names,angle,palettes[palette],centerLabel)}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.display='none',2300)}
+function renderNames(){$('nameList').innerHTML='';names.forEach((name,i)=>{let el=document.createElement('span');el.className='chip';el.textContent=name;let x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','নাম মুছুন');x.onclick=()=>{names.splice(i,1);renderNames()};el.appendChild(x);$('nameList').appendChild(el)});$('totalNames').textContent=names.length;draw()}
 function addName(){let v=$('nameInput').value.trim();if(!v)return toast('আগে একটি নাম লিখুন');if(names.length>=40)return toast('সর্বোচ্চ ৪০টি নাম যোগ করা যাবে');names.push(v);$('nameInput').value='';renderNames()}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderHistory(){$('historyList').innerHTML=history.length?history.map((h,i)=>`<div class="historyitem">${i+1}. 🏆 ${escapeHtml(h.name)} <small>— ${escapeHtml(h.date)}</small></div>`).join(''):'এখনো কোনো বিজয়ী নেই'}
+function renderHistory(){$('historyList').innerHTML=history.length?history.map((h,i)=>`<div class="historyitem">${i+1}. 🏆 ${escapeHtml(h.name)} <small>— ${escapeHtml(h.date)}</small></div>`).join(''):'এখনো কোনো বিজয়ী নেই';$('totalWinners').textContent=history.length}
 function renderSaved(){$('savedList').innerHTML=saved.length?saved.map((list,i)=>`<div class="historyitem">${escapeHtml(list.label)} (${list.names.length} names) <button class="btn" onclick="loadSaved(${i})">Load</button></div>`).join(''):'কোনো তালিকা সেভ করা হয়নি'}
-window.loadSaved=i=>{names=[...saved[i].names];renderNames();toast('নামগুলো লোড হয়েছে')};
-function spin(){if(spinning)return;if(names.length<2)return toast('চাকা ঘোরাতে অন্তত ২টি নাম দিন');spinning=true;$('spinBtn').disabled=true;$('winner').textContent='ঘুরছে...';let start=angle,target=start+(7+Math.random()*4)*Math.PI*2+Math.random()*Math.PI*2,duration=4300,begin=performance.now();function frame(now){let p=Math.min((now-begin)/duration,1),ease=1-Math.pow(1-p,4);angle=start+(target-start)*ease;draw();if(p<1)requestAnimationFrame(frame);else{spinning=false;$('spinBtn').disabled=false;let a=((Math.PI*2-((angle%(Math.PI*2))+Math.PI*2)%(Math.PI*2))%(Math.PI*2)),idx=Math.floor(a/(Math.PI*2/names.length))%names.length;lastWinner=names[idx];$('winner').textContent=lastWinner;$('winnerNote').textContent='অভিনন্দন! আপনি বিজয়ী 🎉';history.unshift({name:lastWinner,date:new Date().toLocaleString()});renderHistory();if(sound&&navigator.vibrate)navigator.vibrate([100,50,150])}}requestAnimationFrame(frame)}
+window.loadSaved=i=>{if(!saved[i])return;names=[...saved[i].names];renderNames();toast('নামগুলো লোড হয়েছে')};
+function spin(){if(spinning)return;if(names.length<2)return toast('চাকা ঘোরাতে অন্তত ২টি নাম দিন');spinning=true;$('spinBtn').disabled=true;$('winner').textContent='ঘুরছে...';let start=angle,target=start+(7+Math.random()*4)*Math.PI*2+Math.random()*Math.PI*2,duration=4300,begin=performance.now();function frame(now){let p=Math.min((now-begin)/duration,1),ease=1-Math.pow(1-p,4);angle=start+(target-start)*ease;draw();if(p<1)requestAnimationFrame(frame);else{spinning=false;$('spinBtn').disabled=false;totalSpins++;$('totalSpins').textContent=totalSpins;let a=((Math.PI*2-((angle%(Math.PI*2))+Math.PI*2)%(Math.PI*2))%(Math.PI*2)),idx=Math.floor(a/(Math.PI*2/names.length))%names.length;lastWinner=names[idx];$('winner').textContent=lastWinner;$('winnerNote').textContent='অভিনন্দন! আপনি বিজয়ী 🎉';history.unshift({name:lastWinner,date:new Date().toLocaleString()});renderHistory();celebrate();if(sound&&navigator.vibrate)navigator.vibrate([100,50,150])}}requestAnimationFrame(frame)}
 $('addBtn').onclick=addName;$('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')addName()});$('spinBtn').onclick=spin;$('againBtn').onclick=spin;
 $('removeBtn').onclick=()=>{if(!lastWinner)return toast('এখনো কোনো বিজয়ী নেই');let i=names.indexOf(lastWinner);if(i>=0)names.splice(i,1);lastWinner='';$('winner').textContent='Ready?';$('winnerNote').textContent='বিজয়ীকে তালিকা থেকে সরানো হয়েছে';renderNames()};
-document.querySelectorAll('[data-palette]').forEach(b=>b.onclick=()=>{palette=b.dataset.palette;draw()});
+document.querySelectorAll('[data-palette]').forEach(b=>b.onclick=()=>{palette=b.dataset.palette;draw();toast('চাকার ডিজাইন পরিবর্তন হয়েছে')});
 $('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 Sound ON':'🔇 Sound OFF'};
-$('themeBtn').onclick=()=>toast('Theme সেটিং পরবর্তী আপডেটে যোগ করা যাবে');
+$('themeBtn').onclick=()=>{document.body.classList.toggle('soft-theme');toast('Theme button চাপা হয়েছে')};
 $('historyBtn').onclick=()=>{$('historyPanel').classList.toggle('hidden');renderHistory()};
-$('saveBtn').onclick=()=>{if(!names.length)return toast('সেভ করার মতো নাম নেই');saved.unshift({label:'My List '+new Date().toLocaleDateString(),names:[...names]});localStorage.setItem('lw_saved',JSON.stringify(saved));renderSaved();toast('নাম তালিকা সেভ হয়েছে')};
+$('saveBtn').onclick=()=>{if(!names.length)return toast('সেভ করার মতো নাম নেই');saved.unshift({label:'My List '+new Date().toLocaleDateString(),names:[...names]});try{localStorage.setItem('lw_saved',JSON.stringify(saved));renderSaved();toast('নাম তালিকা সেভ হয়েছে')}catch(e){toast('ফোনের স্টোরেজে জায়গা নেই')}};
 $('downloadBtn').onclick=()=>{let content='Lucky Wheel Winner History\n'+history.map((h,i)=>(i+1)+'. '+h.name+' - '+h.date).join('\n');downloadText(content,'lucky-wheel-history.txt')};
-function downloadText(content,name){let blob=new Blob([content],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function downloadText(content,name){let blob=new Blob([content],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('clearBtn').onclick=()=>{if(confirm('সব নাম মুছে ফেলবেন?')){names=[];lastWinner='';$('winner').textContent='Ready?';renderNames()}};
+$('applyCenter').onclick=()=>{centerLabel=$('centerText').value.trim().slice(0,8)||'GO';draw();toast('চাকার মাঝের লেখা পরিবর্তন হয়েছে')};
 
-let lovePeople=JSON.parse(localStorage.getItem('love_people_v1')||'[]'),loveMode='single',loveAngle=0,loveSpinning=false;
-const loveColors=['#ed4f9b','#a83279','#f878b5','#7f2e83','#e9a0ce','#b53d9b','#ff6b9e','#793b9c'];
-function savePeople(){try{localStorage.setItem('love_people_v1',JSON.stringify(lovePeople))}catch(e){toast('ছবির ফাইল বড়। ছোট ছবি ব্যবহার করুন।')}}
+let lovePeople=[];
+try{lovePeople=JSON.parse(localStorage.getItem('love_people_v1')||'[]');if(!Array.isArray(lovePeople))lovePeople=[]}catch(e){lovePeople=[]}
+let loveMode='single',loveAngle=0,loveSpinning=false;
+const loveColors=['#ff36b5','#a832c9','#f878b5','#7f2eaa','#e9a0ce','#b53dca','#ff6b9e','#793bce'];
+function savePeople(){try{localStorage.setItem('love_people_v1',JSON.stringify(lovePeople));return true}catch(e){toast('ছবির ফাইল বড়। ছোট ছবি ব্যবহার করুন।');return false}}
 function drawLove(){drawWheel($('loveWheel'),lovePeople.map(p=>p.name),loveAngle,loveColors,'LOVE')}
-function renderPeople(){let root=$('peopleList');root.innerHTML='';lovePeople.forEach((p,i)=>{let card=document.createElement('div');card.className='person';if(p.photo){let img=document.createElement('img');img.src=p.photo;img.alt=p.name;card.appendChild(img)}else{let av=document.createElement('div');av.className='avatar-placeholder';av.textContent='💗';card.appendChild(av)}let name=document.createElement('strong');name.textContent=p.name;card.appendChild(name);let sub=document.createElement('small');sub.textContent=p.photo?'ছবি যোগ করা আছে':'ছবি নেই';card.appendChild(sub);let del=document.createElement('button');del.textContent='মুছুন';del.onclick=()=>{lovePeople.splice(i,1);savePeople();renderPeople()};card.appendChild(del);root.appendChild(card)});drawLove()}
-$('addPerson').onclick=()=>{let name=$('personName').value.trim(),file=$('personPhoto').files[0];if(!name)return toast('একটি নাম লিখুন');if(lovePeople.length>=40)return toast('সর্বোচ্চ ৪০ জন যোগ করা যাবে');if(file){if(!file.type.startsWith('image/'))return toast('শুধু ছবি নির্বাচন করুন');if(file.size>2*1024*1024)return toast('ছবি ২ MB-এর ছোট রাখুন');let reader=new FileReader();reader.onload=()=>{lovePeople.push({name,photo:reader.result});savePeople();renderPeople();$('personName').value='';$('personPhoto').value='';toast('নাম ও ছবি যোগ হয়েছে ❤️')};reader.readAsDataURL(file)}else{lovePeople.push({name,photo:''});savePeople();renderPeople();$('personName').value='';toast('নাম যোগ হয়েছে ❤️')}};
+function renderPeople(){let root=$('peopleList');root.innerHTML='';lovePeople.forEach((p,i)=>{let card=document.createElement('div');card.className='person';if(p.photo){let img=document.createElement('img');img.src=p.photo;img.alt=p.name;card.appendChild(img)}else{let av=document.createElement('div');av.className='avatar-placeholder';av.textContent='💗';card.appendChild(av)}let name=document.createElement('strong');name.textContent=p.name;card.appendChild(name);let sub=document.createElement('small');sub.textContent=p.photo?'ছবি যোগ করা আছে':'ছবি নেই';card.appendChild(sub);let del=document.createElement('button');del.textContent='মুছুন';del.onclick=()=>{lovePeople.splice(i,1);savePeople();renderPeople()};card.appendChild(del);root.appendChild(card)});drawLove();renderGallery()}
+$('addPerson').onclick=()=>{let name=$('personName').value.trim(),file=$('personPhoto').files[0];if(!name)return toast('একটি নাম লিখুন');if(lovePeople.length>=40)return toast('সর্বোচ্চ ৪০ জন যোগ করা যাবে');if(file){if(!file.type.startsWith('image/'))return toast('শুধু ছবি নির্বাচন করুন');if(file.size>2*1024*1024)return toast('ছবি ২ MB-এর ছোট রাখুন');let reader=new FileReader();reader.onload=()=>{lovePeople.push({name,photo:reader.result});if(!savePeople()){lovePeople.pop();return}renderPeople();$('personName').value='';$('personPhoto').value='';toast('নাম ও ছবি যোগ হয়েছে ❤️')};reader.readAsDataURL(file)}else{lovePeople.push({name,photo:''});if(!savePeople()){lovePeople.pop();return}renderPeople();$('personName').value='';toast('নাম যোগ হয়েছে ❤️')}};
 $('clearPeople').onclick=()=>{if(confirm('Love Spin-এর সব নাম ও ছবি মুছবেন?')){lovePeople=[];savePeople();renderPeople();$('loveWinner').textContent='Ready?';$('loveResultPeople').innerHTML=''}};
 $('exportPeople').onclick=()=>downloadText('Love Spin names\n'+lovePeople.map((p,i)=>(i+1)+'. '+p.name).join('\n'),'love-spin-names.txt');
 $('singleMode').onclick=()=>{loveMode='single';$('singleMode').classList.add('primary');$('coupleMode').classList.remove('primary');$('loveWinner').textContent='Ready?';$('loveNote').textContent='একজনকে বেছে নিতে Spin করুন';$('loveResultPeople').innerHTML=''};
 $('coupleMode').onclick=()=>{loveMode='couple';$('coupleMode').classList.add('primary');$('singleMode').classList.remove('primary');$('loveWinner').textContent='Ready?';$('loveNote').textContent='দুজনকে বেছে নিতে Spin করুন';$('loveResultPeople').innerHTML=''};
 function makeResultCard(p){let d=document.createElement('div');d.className='love-result-card';if(p.photo){let im=document.createElement('img');im.src=p.photo;im.alt=p.name;d.appendChild(im)}else{let av=document.createElement('div');av.className='avatar-placeholder';av.textContent='💗';d.appendChild(av)}let b=document.createElement('b');b.textContent=p.name;d.appendChild(b);return d}
-function loveSpin(){if(loveSpinning)return;let needed=loveMode==='couple'?2:1;if(lovePeople.length<needed)return toast(needed===2?'Couple Match-এর জন্য অন্তত ২ জন যোগ করুন':'আগে অন্তত ১ জন যোগ করুন');loveSpinning=true;$('loveSpinBtn').disabled=true;$('loveWinner').textContent='স্পিন হচ্ছে...';let start=loveAngle,target=start+(6+Math.random()*3)*Math.PI*2+Math.random()*Math.PI*2,begin=performance.now(),duration=4000;function frame(now){let p=Math.min((now-begin)/duration,1),ease=1-Math.pow(1-p,4);loveAngle=start+(target-start)*ease;drawLove();if(p<1)requestAnimationFrame(frame);else{loveSpinning=false;$('loveSpinBtn').disabled=false;let a=((Math.PI*2-((loveAngle%(Math.PI*2))+Math.PI*2)%(Math.PI*2))%(Math.PI*2)),idx=Math.floor(a/(Math.PI*2/lovePeople.length))%lovePeople.length;let chosen=[lovePeople[idx]];if(loveMode==='couple'){let second;do{second=Math.floor(Math.random()*lovePeople.length)}while(second===idx);chosen.push(lovePeople[second])}$('loveWinner').textContent=loveMode==='single'?chosen[0].name:chosen[0].name+' ❤️ '+chosen[1].name;$('loveNote').textContent=loveMode==='single'?'আজকের নির্বাচিত ব্যক্তি 💗':'মজার Couple Match 💞';let out=$('loveResultPeople');out.innerHTML='';chosen.forEach((p,i)=>{if(i) {let heart=document.createElement('div');heart.className='heart';heart.textContent='❤️';out.appendChild(heart)}out.appendChild(makeResultCard(p))});if(sound&&navigator.vibrate)navigator.vibrate([90,40,120])}}requestAnimationFrame(frame)}
+function loveSpin(){if(loveSpinning)return;let needed=loveMode==='couple'?2:1;if(lovePeople.length<needed)return toast(needed===2?'Couple Match-এর জন্য অন্তত ২ জন যোগ করুন':'আগে অন্তত ১ জন যোগ করুন');loveSpinning=true;$('loveSpinBtn').disabled=true;$('loveWinner').textContent='স্পিন হচ্ছে...';let start=loveAngle,target=start+(6+Math.random()*3)*Math.PI*2+Math.random()*Math.PI*2,begin=performance.now(),duration=4000;function frame(now){let p=Math.min((now-begin)/duration,1),ease=1-Math.pow(1-p,4);loveAngle=start+(target-start)*ease;drawLove();if(p<1)requestAnimationFrame(frame);else{loveSpinning=false;$('loveSpinBtn').disabled=false;let a=((Math.PI*2-((loveAngle%(Math.PI*2))+Math.PI*2)%(Math.PI*2))%(Math.PI*2)),idx=Math.floor(a/(Math.PI*2/lovePeople.length))%lovePeople.length;let chosen=[lovePeople[idx]];if(loveMode==='couple'){let second;do{second=Math.floor(Math.random()*lovePeople.length)}while(second===idx);chosen.push(lovePeople[second])}$('loveWinner').textContent=loveMode==='single'?chosen[0].name:chosen[0].name+' ❤️ '+chosen[1].name;$('loveNote').textContent=loveMode==='single'?'আজকের নির্বাচিত ব্যক্তি 💗':'মজার Couple Match 💞';let out=$('loveResultPeople');out.innerHTML='';chosen.forEach((p,i)=>{if(i){let heart=document.createElement('div');heart.className='heart';heart.textContent='❤️';out.appendChild(heart)}out.appendChild(makeResultCard(p))});celebrate();if(sound&&navigator.vibrate)navigator.vibrate([90,40,120])}}requestAnimationFrame(frame)}
 $('loveSpinBtn').onclick=loveSpin;
+function renderGallery(){let root=$('photoGallery'),photos=lovePeople.filter(p=>p.photo);root.innerHTML='';if(!photos.length){root.textContent='এখনো কোনো ছবি যোগ করা হয়নি';root.className='gallery muted';return}root.className='gallery';photos.forEach(p=>{let img=document.createElement('img');img.src=p.photo;img.alt=p.name;img.title=p.name;root.appendChild(img)})}
+const questions=['তোমার কাছে বন্ধুত্বের সবচেয়ে সুন্দর দিক কী?','একটি আদর্শ ছুটির দিন কেমন হবে?','কোন গান শুনলে তোমার ভালো লাগে?','তোমার সবচেয়ে পছন্দের স্মৃতি কোনটি?','কোন গুণটি একজন ভালো বন্ধুর থাকা উচিত?','তুমি কোথায় ঘুরতে যেতে চাও?','তোমার প্রিয় খাবার কী?','কোন বিষয়টি তোমাকে সবচেয়ে বেশি হাসায়?'];
+$('questionBtn').onclick=()=>{$('questionText').textContent=questions[Math.floor(Math.random()*questions.length)]};
+$('scoreBtn').onclick=()=>{let a=$('scoreName1').value.trim(),b=$('scoreName2').value.trim();if(!a||!b)return toast('দুটি নাম লিখুন');$('loveScore').textContent=(Math.floor(Math.random()*51)+50)+'%';toast('এটি শুধু মজার র‍্যান্ডম স্কোর ❤️')};
+function celebrate(){for(let i=0;i<34;i++){let el=document.createElement('i');el.className='confetti';el.style.left=Math.random()*100+'vw';el.style.background=['#ff32b5','#b43cff','#ffd94f','#55e8ff'][i%4];el.style.animationDelay=(Math.random()*.7)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),3500)}}
+$('celebrateBtn').onclick=()=>{celebrate();toast('Congratulations! 🎉')};
 function showPage(which){let love=which==='love';$('luckyPage').classList.toggle('hidden',love);$('lovePage').classList.toggle('hidden',!love);$('luckyTab').classList.toggle('active',!love);$('loveTab').classList.toggle('active',love);window.scrollTo({top:0,behavior:'smooth'})}
 $('luckyTab').onclick=()=>showPage('lucky');$('loveTab').onclick=()=>showPage('love');$('navHome').onclick=()=>showPage('lucky');$('navLove').onclick=()=>showPage('love');$('navHistory').onclick=()=>{showPage('lucky');$('historyPanel').classList.remove('hidden');renderHistory()};$('navSaved').onclick=()=>{showPage('lucky');$('savedPanel').classList.remove('hidden');renderSaved()};
 renderNames();renderHistory();renderSaved();renderPeople();drawLove();
 </script>
 </body>
- </html>
+</html>
